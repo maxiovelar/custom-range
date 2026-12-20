@@ -2,7 +2,7 @@ import { httpClient as http } from "@/_infra/http/httpClient";
 import { paths } from "@/_constants/constants";
 
 export const getRangeNormalData = async () => {
-    const { data } = await http.get(paths.rangeNormal);
+    const data = await http.get(paths.rangeNormal);
 
     if (!data) {
         return { min: 0, max: 0 };
@@ -13,7 +13,7 @@ export const getRangeNormalData = async () => {
 }
 
 export const getFixedValuesRangeData = async () => {
-    const { data } = await http.get(paths.fixedValues);
+    const data = await http.get(paths.fixedValues);
 
     if (!data) {
         return [];

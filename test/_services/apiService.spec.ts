@@ -5,7 +5,7 @@ import { getFixedValuesRangeData, getRangeNormalData } from "@/_services/apiServ
 describe("getRangeNormalData", () => {
     it('should return the min and max values from the API response when data is truthy', async () => {
         const mockData = { min: 1, max: 100 };
-        http.get = jest.fn().mockResolvedValue({ data: mockData });
+        http.get = jest.fn().mockResolvedValue(mockData);
 
         const result = await getRangeNormalData();
 
@@ -14,7 +14,7 @@ describe("getRangeNormalData", () => {
     });
 
     it('should return default min and max values when API response is undefined', async () => {
-        http.get = jest.fn().mockResolvedValue({ data: null });
+        http.get = jest.fn().mockResolvedValue(null);
 
         const result = await getRangeNormalData();
 
@@ -29,7 +29,7 @@ describe('getFixedValuesRangeData', () => {
             rangeValues: [1.99, 5.99, 10.99, 30.99, 50.99, 70.99]
         };
 
-        http.get = jest.fn().mockResolvedValue({ data: mockData });
+        http.get = jest.fn().mockResolvedValue(mockData);
 
         const result = await getFixedValuesRangeData();
 
@@ -38,7 +38,7 @@ describe('getFixedValuesRangeData', () => {
     });
 
     it('should returns an empty array when data is null', async () => {
-        http.get = jest.fn().mockResolvedValue({ data: null });
+        http.get = jest.fn().mockResolvedValue(null);
 
         const result = await getFixedValuesRangeData();
 
